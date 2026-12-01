@@ -2,8 +2,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { CustomCursor } from './components/CustomCursor';
 import { Navigation } from './components/Navigation';
@@ -13,8 +11,6 @@ import { Services } from './sections/Services';
 import { Masters } from './sections/Masters';
 import { Gallery } from './sections/Gallery';
 import { Contact } from './sections/Contact';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const App: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -29,10 +25,7 @@ const App: React.FC = () => {
       smoothWheel: true,
     });
 
-    // 2. Связываем с ScrollTrigger
-    lenis.on('scroll', ScrollTrigger.update);
-    
-    // 3. Цикл анимации (RAF)
+    // 2. Цикл анимации (RAF)
     let rafId: number;
     function raf(time: number) {
       lenis.raf(time);
@@ -40,14 +33,13 @@ const App: React.FC = () => {
     }
     rafId = requestAnimationFrame(raf);
 
-    // 4. ResizeObserver для автоматического обновления высоты
+    // 3. ResizeObserver для автоматического обновления высоты
     const resizeObserver = new ResizeObserver(() => {
       lenis.resize();
-      ScrollTrigger.refresh();
     });
     if (document.body) resizeObserver.observe(document.body);
 
-    // 5. Логика загрузки: ждём шрифты, но не дольше 400 мс
+    // 4. Логика загрузки: ждём шрифты, но не дольше 400 мс
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const reveal = () => {
@@ -57,7 +49,6 @@ const App: React.FC = () => {
       setIsLoaded(true);
       setShowContent(true);
       lenis.resize();
-      ScrollTrigger.refresh();
     };
     timer = setTimeout(reveal, 400);
     document.fonts?.ready.then(reveal).catch(reveal);

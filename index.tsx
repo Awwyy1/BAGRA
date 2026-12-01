@@ -9,5 +9,5 @@ if (!rootElement) {
 }
 
 const root = ReactDOM.createRoot(rootElement);
-// Рендерим напрямую без StrictMode для стабильности Lenis/GSAP в этой песочнице
+// Рендерим без StrictMode: двойной запуск эффектов в dev ломает Lenis
 root.render(<App />);
