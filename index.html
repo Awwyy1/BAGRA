@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
   <head>
@@ -14,65 +13,15 @@
     </script>
     <title>БАГРАТ | Мужское раздаём</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;400;500;600;700;800;900&family=Manrope:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --bg-color: #0A0A0A;
-        --font-heading: 'Unbounded', sans-serif;
-        --font-body: 'Manrope', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-      }
-
-      html {
-        background-color: var(--bg-color);
-      }
-
-      body {
-        margin: 0;
-        padding: 0;
-        background-color: var(--bg-color);
-        color: white;
-        width: 100%;
-        font-family: var(--font-body);
-        -webkit-font-smoothing: antialiased;
-      }
-
-      h1, h2, h3, .font-heading {
-        font-family: var(--font-heading);
-      }
-
-      .font-mono {
-        font-family: var(--font-mono);
-      }
-
-      /* Скроллбар скрываем, но не ломаем логику скролла */
-      ::-webkit-scrollbar {
-        display: none;
-      }
-    </style>
-    <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@19.0.0",
-    "react-dom": "https://esm.sh/react-dom@19.0.0",
-    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
-    "framer-motion": "https://esm.sh/framer-motion@12.0.0?external=react,react-dom",
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "lenis": "https://esm.sh/lenis@1.1.18",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "gsap/": "https://esm.sh/gsap@^3.14.2/"
-  }
-}
-</script>
-  <link rel="stylesheet" href="/index.css">
-</head>
+    <!-- Только начертания, которые реально используются на сайте -->
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;700;900&family=Manrope:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>html,body{background-color:#0A0A0A}</style>
+    <link rel="stylesheet" href="/index.css">
+  </head>
   <body>
     <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>
