@@ -140,9 +140,10 @@ export const Hero: React.FC = () => {
           transition={{ delay: 1.8, duration: 1.5 }}
           className="absolute bottom-[-100px] md:bottom-[-120px] text-center w-full"
         >
-          <span className="text-[10px] md:text-[14px] uppercase font-light text-white tracking-[0.5em] md:tracking-[0.8em] ml-[0.5em] md:ml-[0.8em]">
+          <h1 className="inline [font-family:var(--font-body)] text-[10px] md:text-[14px] uppercase font-light text-white tracking-[0.5em] md:tracking-[0.8em] ml-[0.5em] md:ml-[0.8em]">
+            <span className="sr-only">Барбершоп БАГРАТ у метро Фили — </span>
             мужское раздаём
-          </span>
+          </h1>
         </motion.div>
       </motion.div>
     </section>

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Magnetic } from './Magnetic';
 import { SniperMenu } from './SniperMenu';
+import { BOOKING_URL } from '../site';
 
 export const Navigation: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -13,7 +14,7 @@ export const Navigation: React.FC = () => {
     { id: 'gallery', label: 'Галерея' }
   ];
 
-  const bookingUrl = "https://n49534.yclients.com/company/67283/personal/select-master?o=";
+  const bookingUrl = BOOKING_URL;
 
   return (
     <>

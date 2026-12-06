@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
-const priceData = [
+export const priceData = [
   { name: "МУЖСКАЯ СТРИЖКА / БРИТЬЁ ГОЛОВЫ", prices: [1000, 1500, 2500] },
   { name: "МОДЕЛИРОВАНИЕ БОРОДЫ / БРИТЬЁ", prices: [800, 1200, 2200] },
   { name: "СТРИЖКА МАШИНКОЙ (2 НАСАДКИ)", prices: [800, 1000, 1500] },
@@ -19,9 +19,11 @@ const RollingNumber = ({ value }: { value: number }) => {
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <div ref={ref} className="flex overflow-hidden h-[1.2em] font-mono font-bold text-white">
+    <div ref={ref} className="relative flex overflow-hidden h-[1.2em] font-mono font-bold text-white">
+      {/* Цена целиком — для поисковиков и экранных чтецов; анимированные цифры ниже скрыты от них */}
+      <span className="sr-only">{value} ₽</span>
       {digits.map((digit, i) => (
-        <div key={i} className="relative w-[0.6em] flex justify-center">
+        <div key={i} aria-hidden="true" className="relative w-[0.6em] flex justify-center">
           <motion.div
             initial={{ y: "100%" }}
             animate={isInView ? { y: 0 } : { y: "100%" }}
@@ -92,7 +94,7 @@ export const Services: React.FC = () => {
           </motion.div>
 
           <p className="max-w-[280px] text-[10px] md:text-xs uppercase tracking-[0.2em] opacity-40 leading-relaxed text-left">
-            Коллекция премиальных услуг для мужского стиля.
+            Коллекция премиальных услуг для мужского стиля. Цены в рублях, зависят от уровня мастера.
           </p>
         </div>
 
