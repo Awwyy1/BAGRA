@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Magnetic } from '../components/Magnetic';
+import { BOOKING_URL, BUSINESS } from '../site';
 
 export const Contact: React.FC = () => {
   return (
@@ -29,7 +30,7 @@ export const Contact: React.FC = () => {
             <div className="pt-6 md:pt-12">
                 <Magnetic strength={0.3}>
                     <motion.a
-                        href="https://n49534.yclients.com/company/67283/personal/select-master?o="
+                        href={BOOKING_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.05 }}
@@ -56,6 +57,7 @@ export const Contact: React.FC = () => {
             <div className="text-[10px] uppercase tracking-widest font-bold text-center md:text-right font-mono">
                 <a href="https://yandex.ru/maps/-/CLHGaN0T" target="_blank" rel="noopener noreferrer" className="md:hidden hover:text-white transition-colors underline underline-offset-2">Новозаводская улица, 2 корп. 5</a>
                 <span className="hidden md:inline">Новозаводская улица, 2 корп. 5</span><br/>
+                <a href={`tel:${BUSINESS.phone}`} className="hover:text-white transition-colors">{BUSINESS.phoneDisplay}</a><br/>
                 Ежедневно 10:00–22:00
             </div>
         </div>

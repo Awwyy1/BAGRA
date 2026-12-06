@@ -11,6 +11,7 @@ import { Services } from './sections/Services';
 import { Masters } from './sections/Masters';
 import { Gallery } from './sections/Gallery';
 import { Contact } from './sections/Contact';
+import { StructuredData } from './components/StructuredData';
 
 const App: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -65,6 +66,7 @@ const App: React.FC = () => {
 
   return (
     <div className="relative bg-[#0A0A0A] text-white w-full">
+      <StructuredData />
       <CustomCursor />
       <Navigation />
       
