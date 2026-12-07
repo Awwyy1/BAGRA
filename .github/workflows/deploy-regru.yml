@@ -1,0 +1,47 @@
+name: Deploy to Reg.ru
+
+# Собирает сайт и загружает его на хостинг Reg.ru по FTP
+# после каждого изменения в main (и вручную кнопкой Run workflow).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-regru
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - name: Skip if FTP is not configured yet
+        if: env.FTP_SERVER == ''
+        run: echo "Секреты FTP ещё не добавлены в настройки репозитория — выкладка пропущена."
+
+      - uses: actions/checkout@v4
+        if: env.FTP_SERVER != ''
+
+      - uses: actions/setup-node@v4
+        if: env.FTP_SERVER != ''
+        with:
+          node-version: 20
+
+      - name: Build
+        if: env.FTP_SERVER != ''
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Upload to Reg.ru
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          local-dir: ./dist/
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
