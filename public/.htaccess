@@ -5,8 +5,15 @@ DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # thebagrat.ru -> https://www.thebagrat.ru (основной адрес сайта)
-  RewriteCond %{HTTP_HOST} ^thebagrat\.ru$ [NC]
+
+  # Служебные запросы Let's Encrypt (выпуск и продление сертификатов) не перенаправляем
+  RewriteRule ^\.well-known/ - [L]
+
+  # Всё на основной адрес https://www.thebagrat.ru (с сохранением пути):
+  #   thebagrat.ru (без www)
+  #   bagrat.team и www.bagrat.team (старый домен)
+  RewriteCond %{HTTP_HOST} ^thebagrat\.ru$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^(www\.)?bagrat\.team$ [NC]
   RewriteRule ^ https://www.thebagrat.ru%{REQUEST_URI} [L,R=301]
 </IfModule>
 # Переадресацию http -> https включаем галочкой в панели хостинга,
