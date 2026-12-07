@@ -49,4 +49,8 @@ export default defineConfig({
     host: '0.0.0.0',
   },
   plugins: [react(), prerender()],
+  build: {
+    // Шрифты отдаём отдельными файлами (браузер качает только нужные), а не встраиваем в CSS
+    assetsInlineLimit: (file) => (/\.(woff2?|ttf)$/.test(file) ? false : undefined),
+  },
 });

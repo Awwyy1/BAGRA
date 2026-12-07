@@ -1,0 +1,40 @@
+# Настройки для хостинга Reg.ru (Apache). На Vercel этот файл игнорируется.
+
+# Открывать наш index.html, а не заглушку хостинга (index.php)
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # thebagrat.ru -> https://www.thebagrat.ru (основной адрес сайта)
+  RewriteCond %{HTTP_HOST} ^thebagrat\.ru$ [NC]
+  RewriteRule ^ https://www.thebagrat.ru%{REQUEST_URI} [L,R=301]
+</IfModule>
+# Переадресацию http -> https включаем галочкой в панели хостинга,
+# а не здесь: так нет риска бесконечной переадресации за прокси Reg.ru.
+
+# Сжатие текстовых файлов
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/plain
+</IfModule>
+
+# Кэш в браузере: файлы из assets/ имеют хэш в имени и не меняются
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType image/webp .webp
